@@ -5,6 +5,7 @@ require_relative "colors/helper"
 
 require_relative "colors/abstract_color"
 require_relative "colors/css"
+require_relative "colors/gray"
 require_relative "colors/hsl"
 require_relative "colors/hsla"
 require_relative "colors/husl"
