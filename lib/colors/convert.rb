@@ -204,13 +204,15 @@ module Colors
     # sRGB -> ???
 
     def srgb_from_linear_srgb(r, g, b)
+      [r, g, b].map {|v| srgb_component_from_linear(v) }
+    end
+
+    def srgb_component_from_linear(v)
       a = 0.055r
-      [r, g, b].map do |v|
-        if v < 0.0031308
-          12.92r * v
-        else
-          (1 + a) * v**(1/2.4r) - a
-        end
+      if v < 0.0031308
+        12.92r * v
+      else
+        (1 + a) * v**(1/2.4r) - a
       end
     end
 

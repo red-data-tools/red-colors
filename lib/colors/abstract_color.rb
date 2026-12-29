@@ -1,5 +1,14 @@
 module Colors
   class AbstractColor
+    def to_gray
+      r, g, b = to_rgb.rgb_components
+      return Gray.new(r) if r == g && g == b
+
+      # The luminance is linear, but Gray stores an encoded sRGB level.
+      y = Convert.rgb_to_greyscale(r, g, b)
+      Gray.new(Convert.srgb_component_from_linear(y))
+    end
+
     def desaturate(factor)
       unsupported __method__
     end
